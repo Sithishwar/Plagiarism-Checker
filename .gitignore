@@ -1,0 +1,77 @@
+# =========================
+# 🐍 PYTHON BACKEND
+# =========================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dll
+
+# Virtual environments
+venv/
+env/
+ENV/
+Lib/
+Scripts/
+back/
+
+# Bytecode & cache
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Package builds
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# SQLite / local DB
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# =========================
+# ⚙️ FASTAPI / CONFIG
+# =========================
+# Environment variables
+.env
+.env.*
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Coverage / testing
+htmlcov/
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# =========================
+# ⚛️ REACT FRONTEND
+# =========================
+frontend/node_modules/
+frontend/build/
+frontend/.env
+frontend/.next/
+frontend/out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# =========================
+# 🧠 IDE & OS FILES
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
