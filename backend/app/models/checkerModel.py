@@ -2,16 +2,15 @@ import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
+import matplotlib.pyplot as plt # <-- NEW IMPORT
+import os
+import time # <-- NEW IMPORT
 
 
 def tokenize_code(code, lang=None):
     """
-    Tokenizes code for Python, C, C++, Java, JavaScript.
-    Normalizes:
-      - Identifiers -> VAR
-      - Numbers -> NUM
-      - Strings -> STR
-      - Removes comments
+    Tokenizes code, normalizes identifiers/numbers/strings, and removes comments.
+    (Existing Code)
     """
     # Remove single-line comments
     if lang in ["python"]:
@@ -37,7 +36,6 @@ def tokenize_code(code, lang=None):
     return ' '.join(tokens)
 
 
-
 def vectorize_codes(tokenized_codes):
     vectorizer = TfidfVectorizer()
     tfidf_matrix = vectorizer.fit_transform(tokenized_codes)
@@ -47,10 +45,39 @@ def compute_similarity(tfidf_matrix):
     return cosine_similarity(tfidf_matrix)
 
 
-def show_top_matches(sim_matrix, code_names, top_k=5):
-    for i in range(len(code_names)):
-        sims = sim_matrix[i]
-        sorted_idx = np.argsort(-sims)  # descending order
-        print(f"\nCode '{code_names[i]}' top {top_k} similar codes:")
-        for j in sorted_idx[1:top_k+1]:  # skip self
-            print(f"  -> '{code_names[j]}': Similarity = {sims[j]:.3f}")
+def plot_similarity_matrix(sim_matrix, code_names, static_dir):
+    """
+    Generates a heatmap of the cosine similarity matrix and saves it 
+    to the specified static directory. (NEW FUNCTION)
+    """
+    
+    timestamp = int(time.time())
+    file_name = f"similarity_heatmap_{timestamp}.png"
+    save_path = os.path.join(static_dir, file_name)
+    
+    # Plotting setup
+    fig, ax = plt.subplots(figsize=(10, 8))
+    cax = ax.matshow(sim_matrix, cmap='viridis')
+    fig.colorbar(cax)
+
+    # Set axis ticks and labels
+    ax.set_xticks(range(len(code_names)))
+    ax.set_yticks(range(len(code_names)))
+    
+    # Use shortened labels for readability
+    short_names = [os.path.basename(name) for name in code_names]
+    ax.set_xticklabels(short_names, rotation=90, ha='center')
+    ax.set_yticklabels(short_names)
+
+    # Add text annotations for similarity scores
+    for (i, j), val in np.ndenumerate(sim_matrix):
+        ax.text(j, i, f'{val:.2f}', ha='center', va='center', color='white', fontsize=8)
+
+    plt.title('Code Similarity Matrix (TF-IDF Cosine Similarity)')
+    plt.tight_layout()
+    
+    # Save the file
+    plt.savefig(save_path)
+    plt.close(fig) 
+    
+    return save_path
