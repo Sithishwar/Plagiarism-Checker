@@ -8,7 +8,9 @@ __pycache__/
 *.pyd
 *.so
 *.dll
-
+# Ignore local Python libs
+back/Lib/
+back/Lib/*
 # Virtual environments
 venv/
 env/
