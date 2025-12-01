@@ -1,0 +1,14 @@
+venv/
+env/
+.venv/
+back/Lib/
+back/Include/
+back/Scripts/
+__pycache__/
+*.dll
+*.so
+*.bin
+*.pt
+*.pth
+uploads/
+static/
