@@ -19,6 +19,21 @@ Lib/
 Scripts/
 back/
 
+# Heavy folders and files
+static/
+extracted_files/
+uploads/
+*.joblib
+*.exe
+*.lib
+*.whl
+*.tar.gz
+*.zip
+*.pkl
+*.h5
+*.npy
+*.npz
+
 # Bytecode & cache
 *.pyc
 *.pyo
