@@ -178,7 +178,7 @@ export default function CodeChecker() {
                                         title="Remove snippet"
                                         disabled={codes.length <= 2}
                                     >
-                                        🗑️
+                                       
                                     </button>
                                 </div>
                             ))}
@@ -287,7 +287,7 @@ export default function CodeChecker() {
                                 <div className="space-y-2 max-h-[200px] overflow-y-auto p-2 border rounded-lg bg-gray-100">
                                     {traditionalResults.details.map((result, index) => (
                                         <div key={index} className="p-2 border-b border-gray-300 last:border-b-0">
-                                            <p className="font-semibold text-gray-700">📄 {result.file_name}:</p>
+                                            <p className="font-semibold text-gray-700"> {result.file_name}:</p>
                                             <ul className="list-disc list-inside text-sm text-gray-600 ml-4">
                                                 {result.top_matches.map((match, matchIndex) => (
                                                     <li key={matchIndex}>
@@ -311,9 +311,9 @@ export default function CodeChecker() {
                             <div className="space-y-3 max-h-[300px] overflow-y-auto p-3 border rounded-lg bg-white shadow">
                                 {aiResults.details.map((result, index) => (
                                     <div key={index} className="p-3 border border-gray-200 rounded-lg">
-                                        <p className="font-semibold text-gray-800 mb-1">📄 {result.file_name}</p>
+                                        <p className="font-semibold text-gray-800 mb-1"> {result.file_name}</p>
                                         <p className={`font-bold ${result.is_ai_generated ? 'text-red-600' : 'text-green-600'}`}>
-                                            🤖 Status: {result.is_ai_generated ? 'LIKELY AI GENERATED' : 'Human-Written'}
+                                             Status: {result.is_ai_generated ? 'LIKELY AI GENERATED' : 'Human-Written'}
                                         </p>
                                         <p className="text-sm text-gray-600">Likelihood Score: {result.ai_likelihood_score}</p>
                                     </div>
