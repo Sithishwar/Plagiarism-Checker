@@ -27,6 +27,7 @@ Analysis: NLP, TF-IDF, Cosine Similarity
 
 
 
+
 Code Similarity Heatmap
 
 <img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/23a0a6a9-f770-4904-bef4-89cabdb00517" />
@@ -41,3 +42,8 @@ python -m uvicorn app.main:app --reload
 
 API Docs:
 http://127.0.0.1:8000/docs
+
+
+output
+<img width="1882" height="912" alt="image" src="https://github.com/user-attachments/assets/62b6b109-dbf6-4089-87f2-4422618bb098" />
+<img width="1882" height="920" alt="image" src="https://github.com/user-attachments/assets/9bf0ac91-1e63-42a0-a1e1-315c6671989b" />
